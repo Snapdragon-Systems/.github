@@ -2,7 +2,7 @@
 
 Self-hosted, federated community platform: an Angular native-federation host shell backed by reactive Spring Boot BFFs, fronted by a Casdoor-secured gateway, plus a separate Gentoo-based sovereign appliance-image pipeline for running the whole stack on owned hardware.
 
-> GitHub org login is still `Snapdragon-Systems` (unchanged) — every repo underneath it has already been renamed from its old `snapdragon-*` prefix to `hugmesh-*`.
+> GitHub org login is still `Snapdragon-Systems` (unchanged) — every repo underneath it has already been renamed from its old `snapdragon-*` prefix to `hugmesh-*`. The live deployment domain, `snapdragon.systems`, is likewise unchanged and kept verbatim throughout this page — it's a real proof point of the platform's multi-tenant custom-domain feature, not a brand reference.
 
 ### Architecture
 
@@ -10,7 +10,7 @@ Self-hosted, federated community platform: an Angular native-federation host she
 flowchart TD
     Client(["Browser"]) --> Shell["hugmesh-host-shell<br/>Angular native-federation shell"]
 
-    subgraph HugMeshSystemsNS["hugmesh.systems namespace"]
+    subgraph HugMeshSystemsNS["snapdragon.systems namespace"]
         direction TB
         subgraph HugMeshFrontend["hugmesh-frontend"]
             Shell
@@ -45,13 +45,13 @@ Each feature area (admin, user, mod, wiki, tube, owncast, forum, mesh, matrix/ma
 
 | Repo | Description |
 |---|---|
-| [hugmesh-host-shell](https://github.com/Snapdragon-Systems/hugmesh-host-shell) | HugMesh Systems mainpage — Angular native-federation host shell that mounts the feature UI remotes; deployed at hugmesh.systems. |
+| [hugmesh-host-shell](https://github.com/Snapdragon-Systems/hugmesh-host-shell) | HugMesh Systems mainpage — Angular native-federation host shell that mounts the feature UI remotes; deployed at snapdragon.systems. |
 | [hugmesh-gateway](https://github.com/Snapdragon-Systems/hugmesh-gateway) | Spring Cloud Gateway for HugMesh Systems. |
 | [hugmesh-fe-gateway](https://github.com/Snapdragon-Systems/hugmesh-fe-gateway) | Per-node front-end Spring Cloud Gateway (reuses hugmesh-gateway code/image). |
 | [hugmesh-be-gateway](https://github.com/Snapdragon-Systems/hugmesh-be-gateway) | Per-node back-end Spring Cloud Gateway (reuses hugmesh-gateway code/image). |
 | [hugmesh-pki-gateway](https://github.com/Snapdragon-Systems/hugmesh-pki-gateway) | Reactive Spring Cloud Gateway with Postgres-backed routes and Casdoor OAuth2. |
 | [hugmesh-federation-api](https://github.com/Snapdragon-Systems/hugmesh-federation-api) | Dynamic federation registry + manifest API (DB-hosted federated modules). |
-| [hugmesh-remote-fragment](https://github.com/Snapdragon-Systems/hugmesh-remote-fragment) | Sync-and-serve-static nginx fleet serving federated, DB-hosted fragment bundles for hugmesh.systems. |
+| [hugmesh-remote-fragment](https://github.com/Snapdragon-Systems/hugmesh-remote-fragment) | Sync-and-serve-static nginx fleet serving federated, DB-hosted fragment bundles for snapdragon.systems. |
 
 #### Shared libraries & build infra
 
@@ -76,17 +76,17 @@ Each feature area (admin, user, mod, wiki, tube, owncast, forum, mesh, matrix/ma
 | [hugmesh-login-ui](https://github.com/Snapdragon-Systems/hugmesh-login-ui) | Login micro-frontend (federated UI remote). |
 | [hugmesh-admin-bff-api](https://github.com/Snapdragon-Systems/hugmesh-admin-bff-api) | Admin-scoped reactive BFF. |
 | [hugmesh-admin-ui](https://github.com/Snapdragon-Systems/hugmesh-admin-ui) | Admin federated UI remote (paired with hugmesh-admin-bff-api). |
-| [hugmesh-user-bff-api](https://github.com/Snapdragon-Systems/hugmesh-user-bff-api) | User-scoped reactive BFF for hugmesh.systems — profile, cards, self-block, federation client. |
-| [hugmesh-user-ui](https://github.com/Snapdragon-Systems/hugmesh-user-ui) | User federated-remote UI for hugmesh.systems (paired with hugmesh-user-bff-api). |
-| [hugmesh-mod-bff-api](https://github.com/Snapdragon-Systems/hugmesh-mod-bff-api) | Moderator-scoped reactive BFF for hugmesh.systems — federation client + Matrix/Mastodon moderation. |
-| [hugmesh-mod-ui](https://github.com/Snapdragon-Systems/hugmesh-mod-ui) | Moderator federated-remote UI for hugmesh.systems (paired with hugmesh-mod-bff-api). |
+| [hugmesh-user-bff-api](https://github.com/Snapdragon-Systems/hugmesh-user-bff-api) | User-scoped reactive BFF for snapdragon.systems — profile, cards, self-block, federation client. |
+| [hugmesh-user-ui](https://github.com/Snapdragon-Systems/hugmesh-user-ui) | User federated-remote UI for snapdragon.systems (paired with hugmesh-user-bff-api). |
+| [hugmesh-mod-bff-api](https://github.com/Snapdragon-Systems/hugmesh-mod-bff-api) | Moderator-scoped reactive BFF for snapdragon.systems — federation client + Matrix/Mastodon moderation. |
+| [hugmesh-mod-ui](https://github.com/Snapdragon-Systems/hugmesh-mod-ui) | Moderator federated-remote UI for snapdragon.systems (paired with hugmesh-mod-bff-api). |
 | [hugmesh-superadmin-service-catalog-ui](https://github.com/Snapdragon-Systems/hugmesh-superadmin-service-catalog-ui) | Superadmin App-Store console — native-federation remote over hugmesh-admin-bff-api `/bff/superadmin/service-store` + `/bff/superadmin/app-profiles`; mounted by the host at `/appstore`. |
 
 #### Federation & chat
 
 | Repo | Description |
 |---|---|
-| [hugmesh-matrix-ui](https://github.com/Snapdragon-Systems/hugmesh-matrix-ui) | Matrix + Mastodon Angular micro-frontends for the hugmesh.systems host. |
+| [hugmesh-matrix-ui](https://github.com/Snapdragon-Systems/hugmesh-matrix-ui) | Matrix + Mastodon Angular micro-frontends for the snapdragon.systems host. |
 | [hugmesh-mastodon-ui](https://github.com/Snapdragon-Systems/hugmesh-mastodon-ui) | Mastodon micro-frontend (federated UI remote). |
 | [hugmesh-mesh-bff-api](https://github.com/Snapdragon-Systems/hugmesh-mesh-bff-api) | Mesh BFF: Meshtastic node directory, bridge sync, and mesh functions for the HugMesh platform. |
 

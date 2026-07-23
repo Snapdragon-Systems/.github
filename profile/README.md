@@ -2,7 +2,7 @@
 
 Self-hosted, federated community platform: an Angular native-federation host shell backed by reactive Spring Boot BFFs, fronted by a Casdoor-secured gateway, plus a separate Gentoo-based sovereign appliance-image pipeline for running the whole stack on owned hardware.
 
-> GitHub org login is still `Snapdragon-Systems` (unchanged) — every repo underneath it has already been renamed from its old `snapdragon-*` prefix to `hugmesh-*`. The live deployment domain, `snapdragon.systems`, is likewise unchanged and kept verbatim throughout this page — it's a real proof point of the platform's multi-tenant custom-domain feature, not a brand reference.
+> GitHub org login is still `Snapdragon-Systems` (unchanged) — every repo underneath it has already been renamed from its old `snapdragon-*` prefix to `hugmesh-*`. The live deployment domain, `snapdragon.systems`, and the real k8s namespace literals (`snapdragon-frontend`, `snapdragon-backend`) are likewise unchanged and kept verbatim throughout this page — they're real, unrenamed infra identifiers, not brand references.
 
 ### Architecture
 
@@ -12,10 +12,10 @@ flowchart TD
 
     subgraph HugMeshSystemsNS["snapdragon.systems namespace"]
         direction TB
-        subgraph HugMeshFrontend["hugmesh-frontend"]
+        subgraph HugMeshFrontend["snapdragon-frontend"]
             Shell
         end
-        subgraph HugMeshBackend["hugmesh-backend"]
+        subgraph HugMeshBackend["snapdragon-backend"]
             Gateway["Gateway layer<br/>hugmesh-gateway / -fe-gateway / -be-gateway / -pki-gateway<br/>Casdoor OAuth2 + routing"]
             BFFs["Feature BFFs<br/>admin / user / mod / wiki / tube / owncast / forum / mesh"]
         end

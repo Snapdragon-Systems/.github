@@ -17,7 +17,7 @@ flowchart TD
         end
         subgraph HugMeshBackend["snapdragon-backend"]
             Gateway["Gateway layer<br/>hugmesh-gateway / -fe-gateway / -be-gateway / -pki-gateway<br/>Casdoor OAuth2 + routing"]
-            BFFs["Feature BFFs<br/>admin / user / mod / wiki / tube / owncast / forum / mesh"]
+            BFFs["Feature BFFs<br/>admin / user / mod / wiki / tube / owncast / forum / mesh / character-forge"]
         end
     end
 
@@ -37,7 +37,7 @@ flowchart TD
     end
 ```
 
-Each feature area (admin, user, mod, wiki, tube, owncast, forum, mesh, matrix/mastodon, character studio) is a paired reactive BFF + Angular federated UI remote, mounted into the host shell at runtime. `hugmesh-generator` and `hugmesh-games` are architecturally separate from the web platform above, with narrow integration points.
+Each feature area (admin, user, mod, wiki, tube, owncast, forum, mesh, matrix/mastodon, character studio, character forge) is a paired reactive BFF + Angular federated UI remote, mounted into the host shell at runtime. `hugmesh-generator` and `hugmesh-games` are architecturally separate from the web platform above, with narrow integration points.
 
 ### Repos
 
@@ -89,6 +89,8 @@ Each feature area (admin, user, mod, wiki, tube, owncast, forum, mesh, matrix/ma
 | [hugmesh-matrix-ui](https://github.com/Snapdragon-Systems/hugmesh-matrix-ui) | Matrix + Mastodon Angular micro-frontends for the snapdragon.systems host. |
 | [hugmesh-mastodon-ui](https://github.com/Snapdragon-Systems/hugmesh-mastodon-ui) | Mastodon micro-frontend (federated UI remote). |
 | [hugmesh-mesh-bff-api](https://github.com/Snapdragon-Systems/hugmesh-mesh-bff-api) | Mesh BFF: Meshtastic node directory, bridge sync, and mesh functions for the HugMesh platform. |
+| [hugmesh-user-mesh-ui](https://github.com/Snapdragon-Systems/hugmesh-user-mesh-ui) | User-facing mesh dashboard — federated Angular remote: LoRa node directory, my mesh devices, mesh-enabled channels; paired with hugmesh-mesh-bff-api. |
+| [hugmesh-character-forge-bff-api](https://github.com/Snapdragon-Systems/hugmesh-character-forge-bff-api) | 3D character forge: BFF API + Godot character-maker game + federated UI — maps SVG VN characters to 3D avatars (anime/FF/furry/D&D) for the Shadows-of-the-Net XR chat room. |
 
 #### Community services
 
